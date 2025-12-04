@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url(https://wallpapers.com/images/hd/1920-x-1080-car-z9z3tfvn1h8mpz79.jpg) no-repeat center center/cover;
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c0c0f4;
+    background-color: #5e5e7a;
+    border-radius: 16px;
+    font-size: 24pt;
+    width: 70%;
+    max-width: 300px;
+    margin: 20px auto;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.container {
+    border: #c0c0f4 solid;
+    border-radius: 16px;
+    background-color: rgb(58, 44, 92);
+    height: 100vh;
+    width: 35%;
+    padding-top: 20px;
+    min-width: 260px;
+}
+
+.container h1 {
+    text-align: center;
+    font-size: 64pt;
+    margin-top: 32px;
+    color: rgb(212, 100, 197);
+}
+
+#scoreBox {
+    color: #fff;
+    font-size: 32pt;
+    text-align: center;
+    margin-top: 40px;
+}
+
+#road {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    background-image: url(road_0.png);
+    background-size: 100% 100%;
+    background-repeat: repeat-y;
+    background-position: 50% 50%;
+    animation: roadmove 4s infinite linear;
+    display: none;
+}
+
+@keyframes roadmove {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 100vh;
+    }
+}
+
+#player {
+    width: 160px;
+    height: 160px;
+    background-image: url(sport.png);
+    background-size: cover;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.obstacle {
+    width: 160px;
+    height: 160px;
+    background-image: url(obs1.png);
+    background-size: cover;
+    position: absolute;
+    top: -200px;
+}
+
+#tutorial {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    max-width: 90%;
+    padding: 20px;
+    background: #3a2c5c;
+    color: #c0c0f4;
+    border: 4px solid #c0c0f4;
+    border-radius: 16px;
+    display: none;
+    text-align: center;
+}
+
+#tutorial ul {
+    text-align: left;
+    margin: 20px;
+}
+
+#close {
+    padding: 10px 20px;
+    font-size: 16pt;
+    border-radius: 12px;
+    background: #5e5e7a;
+    color: #c0c0f4;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .container {
+        width: 40%;
+    }
+
+    #road {
+        width: 60%;
+    }
+
+    .container h1 {
+        font-size: 48pt;
+    }
+
+    #scoreBox {
+        font-size: 24pt;
+    }
+
+    button {
+        font-size: 18pt;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        background-size: cover;
+    }
+
+    .container {
+        width: 100%;
+        height: auto;
+        padding-bottom: 30px;
+        text-align: center;
+    }
+
+    #road {
+        position: relative;
+        width: 100%;
+        height: 80vh;
+        margin-top: 10px;
+    }
+
+    .container h1 {
+        font-size: 40pt;
+    }
+
+    #scoreBox {
+        font-size: 22pt;
+    }
+
+    #player,
+    .obstacle {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container h1 {
+        font-size: 28pt;
+    }
+
+    button {
+        width: 90%;
+        font-size: 16pt;
+    }
+
+    #scoreBox {
+        font-size: 20pt;
+    }
+
+    #player,
+    .obstacle {
+        width: 100px;
+        height: 100px;
+    }
+
+    #road {
+        height: 75vh;
+    }
+}
